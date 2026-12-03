@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fialho Banana</title>
+
+    <link rel="stylesheet" href="styles/index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+    <nav>
+        <h1>FIALHO</h1>
+        <ul>
+            <li id="Button"><a href="#benefícios">Benefícios</a></li>
+            <li><a href="#sabor">Sabor</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a class="compraragora" href="#compraragora">Comprar Agora</a></li>
+        </ul>
+    </nav>
+
+    <!-- NOVO SABOR: duas colunas, texto à esquerda e lata à direita -->
+    <section class="novosabor">
+
+        <div class="novosabor-texto">
+            <span class="etiqueta">NOVO SABOR</span>
+
+            <!-- um título só; o <span> pinta só a parte "BANANA CATURRA" de amarelo -->
+            <h1 class="titulo">ENERGIA COM SABOR DE <span class="amarelo">BANANA CATURRA</span></h1>
+
+            <p>O Fialho chegou para mudar o seu ritmo. Gelado, intenso e com o gosto da banana caturra que você
+                conhece de verdade.</p>
+
+            <div class="botoes">
+                <a href="#compraragora" class="botao botao-cheio">Quero provar</a>
+                <a href="#sabor" class="botao botao-contorno">Conhecer o sabor</a>
+            </div>
+        </div>
+
+        <!-- Animação da lata e da banana -->
+
+        <div class="novosabor-imagem historia-corrida">
+            <div class="circulo"></div>
+
+            <!-- lata pronta (com bananeira): só aparece na fusão ou quando se encontra -->
+            <img src="assets/lata.svg" alt="Lata do Fialho Banana" class="lata-final">
+
+            <div class="banana-corredora">
+                <img src="assets/banana-em-pe.svg" alt="">
+
+                <!--* Olhos da banana * -->
+
+                <span class="olho olho-esq"><span class="pupila"></span></span>
+                <span class="olho olho-dir"><span class="pupila"></span></span>
+
+                <span class="perna perna-esq"></span>
+                <span class="perna perna-dir"></span>
+                <span class="braco braco-esq"></span>
+                <span class="braco braco-dir"></span>
+            </div>
+
+            <div class="lata">
+                <img src="assets/lata-sem.svg" alt="Lata do Fialho">
+
+                <!-- olhos da lata -->
+
+                <span class="olho olho-esq"><span class="pupila"></span></span>
+                <span class="olho olho-dir"><span class="pupila"></span></span>
+
+                <!-- Susto: a lata "grita" quando a banana se aproxima, e o susto é representado por um ponto de exclamação que aparece acima da lata -->
+
+                <span class="susto">Socorro!!</span>
+
+                <span class="perna perna-esq"></span>
+                <span class="perna perna-dir"></span>
+                <span class="braco braco-esq"></span>
+                <span class="braco braco-dir"></span>
+            </div>
+
+            <!-- CONVERSA (história 2) -->
+            <div class="balao balao-lata balao-1">E aí, Banana Caturra!</div>
+            <div class="balao balao-banana balao-2">Fala, Lata Fialho! Bora dar um sabor nisso?</div>
+            <div class="balao balao-lata balao-3">Só se for agora... FUSÃO?</div>
+            <div class="balao balao-banana balao-4">Sim!FUSÃO!</div>
+
+            <!-- FUSÃO, falas da dança -->
+            <div class="fala fala-fu">FUUU...</div>
+            <div class="fala fala-sao">...SÃO...</div>
+            <div class="fala fala-ha">HÁ!</div>
+
+            <!-- FUSÃO: o clarão quando elas se tocam -->
+            <div class="clarao"></div>
+            <div class="raios"></div>
+            <div class="faiscas"></div>
+            <div class="flash-tela"></div>
+
+        </div>
+    </section>
+
+    <!-- FAIXA AMARELA entre as seções -->
+    <div class="faixa">
+        <span>SABOR</span>
+        <span>ENERGIA</span>
+        <span>ATITUDE</span>
+        <span>FIALHO</span>
+    </div>
+
+    <!-- BENEFÍCIOS -->
+    <section id="benefícios">
+
+        <h6>POR QUE FIALHO</h6>
+        <h1>FEITO PARA QUEM NÃO PARA</h1>
+
+        <div class="cards">
+            <div class="card">
+                <img src="assets/icone-raio.png" alt="">
+                <h3>Energia na hora</h3>
+                <p>Abriu, gelou, acelerou. O Fialho foi pensado para dar aquele empurrão que o seu dia pede, sem
+                    complicação.</p>
+            </div>
+
+            <div class="card">
+                <img src="assets/icone-relogio.png" alt="">
+                <h3>Pronto para a rotina</h3>
+                <p>Na aula, no treino, no trabalho ou na estrada. Cabe na mochila e fica ótimo bem gelado, onde você
+                    estiver.</p>
+            </div>
+
+            <div class="card">
+                <img src="assets/icone-coracao.png" alt="">
+                <h3>Sabor de verdade</h3>
+                <p>Banana caturra do jeito que você lembra: doce na medida, refrescante e sem gosto de remédio. Nada
+                    parecido está na geladeira.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SABOR -->
+    <section id="sabor">
+
+        <div class="quadrado">
+            <img src="assets/banana.png" alt="Banana caturra" class="banana">
+        </div>
+
+        <div class="sabor-texto">
+            <h6>O Sabor</h6>
+            <h1>BANANA CATURRA, SEM DISFARCE</h1>
+            <p>Tudo começou com uma pergunta simples: por que todo energético tem sabor de frutas vermelhas ou
+                tropical genérico? A banana caturra, pequena, doce e cheia de personalidade, virou a resposta. O
+                Fialho nasceu para ter gosto de quintal, mas com a energia de quem não vai parar.</p>
+
+            <ul>
+                <li>Lata de 269 ml, servida bem gelada</li>
+                <li>Sabor banana caturra, edição de lançamento</li>
+                <li>Ingredientes (exemplo fictício): água gaseificada, açúcar, aroma natural de banana, cafeína,
+                    taurina e vitaminas do complexo B.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos" class="depoimentos">
+
+        <h6>QUEM PROVOU</h6>
+        <h1>DEPOIMENTOS</h1>
+
+        <div class="cards">
+            <blockquote class="card">
+                <p>“Achei que ia ser enjoativo, mas o sabor de banana é leve e diferente. Já virou o da minha
+                    mochila.”</p>
+                <cite>Camila, estudante</cite>
+            </blockquote>
+
+            <blockquote class="card">
+                <p>“Gelado, na hora do intervalo, é perfeito. A lata também é linda, vai bem em qualquer foto.”</p>
+                <cite>Rafael, designer</cite>
+            </blockquote>
+
+            <blockquote class="card">
+                <p>“Pedi pra experimentar e acabei comprando uma caixa. Sabor que ninguém esperava, mas que todo
+                    mundo comenta.”</p>
+                <cite>Bruna, professora</cite>
+            </blockquote>
+        </div>
+
+        <p>MARCAS E DEPOIMENTOS FICTÍCIOS</p>
+    </section>
+
+    <!-- CHAMADA FINAL: é para onde o botão "Comprar Agora" leva -->
+    <section id="compraragora">
+        <h1>BORA ABRIR UM FIALHO?</h1>
+        <p>Cadastre seu e-mail e seja avisado quando o sabor banana caturra chegar perto de você.</p>
+
+        <form>
+            <input type="email" placeholder="Seu melhor e-mail" required>
+            <button type="submit">Quero receber</button>
+        </form>
+        <p class="obrigado" hidden>Obrigado!Quando o sabor banana caturra chegar, você será o primeiro a saber.</p>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <h1>FIALHO</h1>
+        <p>Energético sabor banana caturra. Consuma com moderação. Não recomendado para crianças, gestantes e
+            pessoas sensíveis à cafeína.</p>
+
+        <div class="contato">
+            <p>contato@fialho.energetico.com</p>
+            <p>@fialhoenergetico</p>
+        </div>
+    </footer>
+
+    <script>
+        // lista de histórias: elas se alternam nesta ordem
+        const historias = ['historia-corrida', 'historia-fusao'];
+        let atual = 0;
+
+        const palco = document.querySelector('.novosabor-imagem');
+        const lataFinal = document.querySelector('.lata-final');
+
+        // quando a lata final termina de aparecer, a história acabou
+        lataFinal.addEventListener('animationend', () => {
+            palco.classList.remove(historias[atual]);    // tira a história atual
+            atual = (atual + 1) % historias.length;      // passa para a próxima
+            void palco.offsetWidth;                      // "zera" as animações
+            palco.classList.add(historias[atual]);       // coloca a próxima
+        });
+
+        // formulário do e-mail: em vez de recarregar a página, mostra o agradecimento
+        const formulario = document.querySelector('#compraragora form');
+        const obrigado = document.querySelector('.obrigado');
+
+        formulario.addEventListener('submit', (evento) => {
+            evento.preventDefault();   // impede a página de recarregar
+            formulario.hidden = true;  // esconde o formulário
+            obrigado.hidden = false;   // mostra a mensagem
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,2101 @@
+/* =========================================
+   CORES E FONTES (variáveis)
+   Troque aqui e muda no site inteiro
+   ========================================= */
+
+/* tamanho do balanço dos braços/pernas (30° correndo, 0° parado) */
+@property --balanco {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 30deg;
+}
+
+:root {
+  --fundo: #1a1a1f;
+  /* fundo escuro */
+  --fundo-card: #24242b;
+  /* fundo um pouco mais claro, para cards */
+  --amarelo: #FFD60A;
+  --branco: #ffffff;
+  --cinza: #b8b8c0;
+  /* texto secundário */
+
+  --fonte-titulo: "Barlow Condensed", sans-serif;
+  --fonte-texto: "Barlow", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* padding não aumenta o tamanho da caixa */
+}
+
+html {
+  scroll-behavior: smooth;
+  /* rolagem suave ao clicar no menu */
+  overflow-x: clip;
+  /* nada cria barra de rolagem para o lado (nem a tremida) */
+}
+
+body {
+  background-color: var(--fundo);
+  color: var(--branco);
+  font-family: var(--fonte-texto);
+}
+
+
+/* =========================================
+   PARTE 1: MENU
+   ========================================= */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+}
+
+nav h1 {
+  color: var(--amarelo);
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 28px;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+}
+
+nav a {
+  color: var(--branco);
+  text-decoration: none;
+  padding: 10px;
+  font-size: 15px;
+}
+
+nav a:hover {
+  color: var(--amarelo);
+}
+
+nav a.compraragora {
+  background-color: var(--amarelo);
+  color: #000;
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-weight: bold;
+}
+
+
+/* =========================================
+   PARTE 1: SEÇÃO NOVO SABOR
+   ========================================= */
+.novosabor {
+  display: flex;
+  /* coloca texto e lata lado a lado */
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 60px 60px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  /* centraliza na tela */
+  overflow-x: clip;
+  /* corta o que sair pelos lados (a lata entrando), sem criar barra de rolagem */
+}
+
+.novosabor-texto {
+  flex: 1;
+  /* ocupa metade do espaço */
+  z-index: 2;
+  position: relative;
+}
+
+/* a "pílula" NOVO SABOR */
+.etiqueta {
+  display: inline-block;
+  border: 1px solid var(--amarelo);
+  color: var(--amarelo);
+  border-radius: 30px;
+  padding: 4px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.titulo {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 72px;
+  line-height: 1;
+  /* linhas bem juntinhas */
+  margin: 20px 0;
+  max-width: 400px;
+  /* força a quebra igual ao protótipo */
+}
+
+.amarelo {
+  color: var(--amarelo);
+}
+
+.novosabor-texto p {
+  color: var(--cinza);
+  font-size: 18px;
+  line-height: 1.5;
+  max-width: 480px;
+}
+
+.botoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.botao {
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 30px;
+  padding: 12px 24px;
+}
+
+.botao-cheio {
+  background-color: var(--amarelo);
+  color: #000;
+}
+
+.botao-contorno {
+  border: 2px solid var(--branco);
+  color: var(--branco);
+}
+
+.botao:hover {
+  opacity: 0.85;
+}
+
+/* coluna da lata */
+.novosabor-imagem {
+  flex: 1;
+  position: relative;
+  /* referência para o círculo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 460px;
+}
+
+.circulo {
+  position: absolute;
+  /* fica "solto", atrás da lata */
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  /* quadrado vira círculo */
+  background-color: var(--amarelo);
+}
+
+/* lata pronta: escondida até se juntarem na corrida ou na fusão */
+.lata-final {
+  position: relative;
+  z-index: 2;
+  /* na frente dos raios */
+  height: 440px;
+  transform: rotate(8deg);
+  opacity: 0;
+}
+
+/* lata que corre */
+.lata {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  margin-left: -118px;
+  /* metade da largura (236px) */
+  transform-origin: bottom center;
+  /* cresce a partir dos pés */
+  z-index: 1;
+  animation: pular 0.4s ease-in-out infinite;
+}
+
+.lata img {
+  height: 440px;
+  display: block;
+  filter: grayscale(100%);
+  /* só a imagem fica cinza */
+}
+
+/* banana em pé */
+.banana-corredora {
+  position: absolute;
+  width: 150px;
+  bottom: 0;
+  left: 50%;
+  margin-left: -75px;
+  /* metade dos 150px */
+  transform-origin: bottom center;
+  z-index: 1;
+  animation: chacoalhar 0.4s ease-in-out infinite alternate;
+}
+
+.banana-corredora img {
+  width: 100%;
+  display: block;
+}
+
+
+/* braços e pernas dos personagens */
+.perna,
+.braco {
+  position: absolute;
+  width: 10px;
+  height: 60px;
+  background-color: #fff3a0;
+  border: 2px solid #111;
+  border-radius: 5px;
+  transform-origin: top center;
+  /* gira pelo "ombro" / "quadril" */
+  animation: balancar 0.4s ease-in-out infinite alternate;
+}
+
+/* perna direita e braço esquerdo balançam ao contrário */
+.perna-dir,
+.braco-esq {
+  animation-delay: -0.4s;
+}
+
+/* Pernas/braços da LATA */
+.lata .perna {
+  top: 392px;
+}
+
+.lata .perna-esq {
+  left: 82px;
+}
+
+.lata .perna-dir {
+  left: 140px;
+}
+
+.lata .braco {
+  top: 170px;
+}
+
+.lata .braco-esq {
+  left: 4px;
+}
+
+.lata .braco-dir {
+  left: 218px;
+}
+
+/* Pernas/braços da BANANA (em %: acompanham o tamanho dela) */
+.banana-corredora .perna {
+  top: 86%;
+}
+
+.banana-corredora .perna-esq {
+  left: 30%;
+}
+
+.banana-corredora .perna-dir {
+  left: 46%;
+}
+
+.banana-corredora .braco {
+  top: 48%;
+}
+
+.banana-corredora .braco-esq {
+  left: 40%;
+}
+
+.banana-corredora .braco-dir {
+  left: 78%;
+}
+
+/* ===== OLHOS ===== */
+.olho {
+  position: absolute;
+  width: 14%;
+  aspect-ratio: 1 / 1.2;
+  /* um pouco mais alto que largo */
+  background-color: #fff;
+  border: 2px solid #111;
+  border-radius: 50%;
+}
+
+.pupila {
+  position: absolute;
+  width: 45%;
+  height: 45%;
+  top: 30%;
+  left: 27%;
+  /* no meio: olhando para frente */
+  background-color: #111;
+  border-radius: 50%;
+}
+
+/* olhos da lata */
+.lata .olho {
+  top: 20%;
+}
+
+.lata .olho-esq {
+  left: 30%;
+}
+
+.lata .olho-dir {
+  left: 54%;
+}
+
+/* o "Socorro!!" de susto em cima da lata */
+.susto {
+  position: absolute;
+  top: -20%;
+  left: -100%;
+  width: 300%;
+  /* caixa larga... */
+  text-align: center;
+  /* ...com o texto no meio: fica centralizado na lata */
+  white-space: nowrap;
+  /* não deixa quebrar a linha */
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 90px;
+  color: var(--amarelo);
+  -webkit-text-stroke: 3px #111;
+  /* contorno preto: aparece até no amarelo */
+  opacity: 0;
+}
+
+/* olhos da banana */
+.banana-corredora .olho {
+  width: 15%;
+  top: 31%;
+}
+
+.banana-corredora .olho-esq {
+  left: 44%;
+}
+
+.banana-corredora .olho-dir {
+  left: 61%;
+}
+
+/* sobrancelhas bravas da banana */
+.banana-corredora .olho::before {
+  content: "";
+  position: absolute;
+  top: -28%;
+  left: -15%;
+  width: 130%;
+  height: 4px;
+  background-color: #111;
+  transform: rotate(25deg);
+}
+
+.banana-corredora .olho-dir::before {
+  transform: rotate(-25deg);
+}
+
+/* ===== BALÕES DE CONVERSA ===== */
+.balao {
+  position: absolute;
+  left: 50%;
+  max-width: 210px;
+  z-index: 3;
+  background-color: #fff;
+  color: #111;
+  border: 3px solid #111;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+  transform-origin: bottom center;
+  opacity: 0;
+  /* escondidos até a hora de falar */
+}
+
+/* o "rabinho" do balão: um triângulo feito com bordas */
+.balao::after {
+  content: "";
+  position: absolute;
+  bottom: -19px;
+  border: 9px solid transparent;
+  border-top: 12px solid #111;
+}
+
+.balao-lata {
+  top: 10px;
+  margin-left: 70px;
+}
+
+.balao-lata::after {
+  left: 40px;
+}
+
+.balao-banana {
+  top: 90px;
+  margin-left: -330px;
+}
+
+.balao-banana::after {
+  right: 40px;
+}
+
+/* ===== FALAS DA DANÇA ===== */
+.fala {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 320px;
+  margin-left: -180px;
+  text-align: center;
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 64px;
+  color: var(--amarelo);
+  -webkit-text-stroke: 3px #111;
+  z-index: 3;
+  opacity: 0;
+}
+
+.fala-ha {
+  font-size: 96px;
+  color: #fff;
+}
+
+/* ===== CLARÃO DA FUSÃO ===== */
+.clarao {
+  position: absolute;
+  left: 50%;
+  top: 200px;
+  width: 120px;
+  height: 120px;
+  margin-left: -80px;
+  /* no meio das duas, onde as mãos se tocam */
+  border-radius: 50%;
+  /* branco no centro, amarelo em volta, transparente na borda */
+  background: radial-gradient(circle, #fff 0%, #fff8c0 35%, rgba(255, 214, 10, 0.7) 60%, rgba(255, 214, 10, 0) 72%);
+  z-index: 3;
+  opacity: 0;
+}
+
+
+
+/* ===== EFEITOS DA EXPLOSÃO ===== */
+/* raios de luz: fatias claras e transparentes em volta de um ponto */
+.raios {
+  position: absolute;
+  left: 50%;
+  top: 260px;
+  width: 640px;
+  height: 640px;
+  margin: -320px 0 0 -340px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 248, 192, 0.9) 0deg 8deg, rgba(255, 214, 10, 0) 8deg 20deg);
+  -webkit-mask: radial-gradient(circle, #000 15%, transparent 70%);
+  mask: radial-gradient(circle, #000 15%, transparent 70%);
+  z-index: 1;
+  /* atrás do texto */
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* faíscas: UMA bolinha com várias "cópias" feitas de box-shadow */
+.faiscas {
+  position: absolute;
+  left: 50%;
+  top: 260px;
+  width: 10px;
+  height: 10px;
+  margin-left: -25px;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow:
+    120px -80px 0 2px #FFD60A, -140px -60px 0 1px #fff, 90px 110px 0 3px #FFD60A,
+    -110px 100px 0 2px #fff8c0, 180px 20px 0 1px #fff, -190px 10px 0 2px #FFD60A,
+    30px -170px 0 2px #fff, -40px 170px 0 1px #FFD60A, 150px -150px 0 1px #fff8c0,
+    -160px -140px 0 2px #fff, 210px -90px 0 1px #FFD60A, -220px 90px 0 1px #fff;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* tela branca: uma caixa enorme que cobre a seção */
+.flash-tela {
+  position: absolute;
+  left: -150%;
+  width: 400%;
+  top: -60px;
+  height: 640px;
+  background: radial-gradient(circle at 40% 45%, #fff 0%, #fff8c0 35%, rgba(255, 255, 255, 0.85) 70%);
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* =========================================
+   PARTE 1: FAIXA AMARELA
+   ========================================= */
+.faixa {
+  background-color: var(--amarelo);
+  color: #000;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  padding: 14px;
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+/* SECTION BENEFÍCIOS */
+
+#benefícios {
+  max-width: 1200px;
+  /* mesma largura máxima do Novo Sabor */
+  margin: 0 auto;
+  /* centraliza a seção na tela */
+  padding: 80px 60px;
+  /* respiro: 80 em cima e embaixo, 60 dos lados */
+  text-align: center;
+}
+
+#benefícios h1 {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 50px;
+  letter-spacing: 2px;
+  color: white;
+}
+
+#benefícios h6 {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--amarelo);
+}
+
+#benefícios .cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.card {
+  background-color: var(--fundo-card);
+  border-radius: 10px;
+  padding: 32px;
+  /* mais espaço por dentro */
+  flex: 1;
+  /* cada card ocupa uma parte igual da largura */
+  text-align: left;
+  /* ícone, título e texto à esquerda */
+}
+
+.card img {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  /* espaço entre o ícone e o título */
+}
+
+.card h3 {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 20px;
+  margin-bottom: 8px;
+  /* espaço entre o título e o texto */
+}
+
+.card p {
+  color: var(--cinza);
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 0;
+  /* sem espaço extra embaixo */
+}
+
+
+/* SECTION SABOR */
+
+#sabor {
+  display: flex;
+  max-width: 1200px;
+  /* mesma largura máxima do Novo Sabor */
+  margin: 0 auto;
+  /* centraliza a seção na tela */
+  padding: 80px 60px;
+  /* respiro: 80 em cima e embaixo, 60 dos lados */
+  align-items: center;
+  /* texto alinhado com o meio do quadrado */
+  gap: 60px;
+  /* distância entre o quadrado e o texto */
+
+}
+
+#sabor img {
+  width: 200px;
+  height: auto;
+}
+
+.quadrado {
+  display: flex;
+  align-items: center;
+  /* centro na vertical */
+  justify-content: center;
+  /* centro na horizontal */
+  flex-shrink: 0;
+  /* o quadrado não encolhe quando falta espaço */
+  width: 300px;
+  height: 300px;
+  background-color: var(--amarelo);
+  border-radius: 20px;
+}
+
+
+
+.sabor-texto {
+  max-width: 600px;
+  flex: 1;
+}
+
+.sabor-texto h1 {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 50px;
+  letter-spacing: 2px;
+  line-height: 1;
+  /* deixa as linhas do título mais juntas */
+}
+
+.sabor-texto h6 {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--amarelo);
+  margin-bottom: 20px;
+}
+
+.sabor-texto p {
+  color: var(--cinza);
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 0;
+  /* sem espaço extra embaixo */
+  margin-top: 10px;
+}
+
+.sabor-texto ul {
+  list-style: disc;
+  padding-left: 20px;
+  /* espaço entre a bolinha e o texto */
+  margin-bottom: 0;
+  /* sem espaço extra embaixo */
+  margin-top: 10px;
+}
+
+.sabor-texto li {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 5px;
+
+}
+
+#sabor li::marker {
+  color: var(--amarelo);
+  /* bolinha amarela */
+}
+
+
+
+
+
+/* Depoimentos */
+#depoimentos {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 60px;
+  text-align: center;
+}
+
+#depoimentos h6 {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--amarelo);
+}
+
+#depoimentos h1 {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 50px;
+  letter-spacing: 2px;
+  color: white;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.cards cite {
+  display: block;
+  font-style: normal;
+  font-weight: bold;
+  margin-top: 10px;
+  color: var(--amarelo);
+}
+
+#depoimentos p {
+  color: var(--cinza);
+  line-height: 1.5;
+  font-size: 12px;
+  margin-top: 30px;
+}
+
+/* CHAMDA FINAL */
+
+#compraragora {
+  background-color: var(--amarelo);
+    padding: 100px 60px;
+  text-align: center;
+}
+
+#compraragora h1 {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 50px;
+  letter-spacing: 2px;
+  color: #000;
+}
+
+#compraragora p {
+  color: #000;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
+#compraragora form {
+  margin-top: 30px;
+}
+
+#compraragora input {
+  padding: 12px 16px;
+  border-radius: 30px;
+  border: none;
+  width: 300px;
+  max-width: 100%;
+}
+
+#compraragora button {
+  padding: 12px 24px;
+  border-radius: 30px;
+  border: none;
+  background-color: #000;
+  color: var(--amarelo);
+  font-weight: bold;
+  margin-left: 10px;
+  cursor: pointer;           
+  transition: transform 0.2s;  
+  }
+
+#compraragora button:hover {
+  transform: scale(1.05);    /* cresce um pouquinho */
+}
+
+
+/* FOOTER */
+
+footer {
+  background-color: var(--fundo-card);
+  color: var(--cinza);
+  padding: 40px 60px;
+  gap: 40px;
+  /* espaço entre as 3 partes */
+  align-items: center;
+  /* alinha tudo pelo meio, na vertical */
+  justify-content: space-between;
+  /* logo na esquerda, contato na direita */
+  display: flex;
+}
+
+footer h1 {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 28px;
+  color: var(--amarelo);
+}
+
+footer p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+
+
+/* Animações da banana e da lata */
+@keyframes pular {
+  0% {
+    transform: translatey(0) rotate(8deg);
+  }
+
+  50% {
+    transform: translatey(-25px) rotate(2deg);
+  }
+
+  100% {
+    transform: translatey(0) rotate(8deg);
+  }
+}
+
+@keyframes chacoalhar {
+  from {
+    transform: rotate(-6deg);
+  }
+
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+
+
+@keyframes balancar {
+  from {
+    transform: rotate(var(--balanco));
+  }
+
+  to {
+    transform: rotate(calc(var(--balanco) * -1));
+  }
+}
+
+
+/* ===== HISTÓRIA 1 ligada à classe .historia-corrida ===== */
+.historia-corrida .lata {
+  animation: pular 0.4s ease-in-out infinite, aproximar 10s linear forwards;
+}
+
+.historia-corrida .banana-corredora {
+  animation: chacoalhar 0.4s ease-in-out infinite alternate, perseguir 10s linear forwards;
+}
+
+.historia-corrida .lata .olho {
+  animation: espanto 10s forwards;
+}
+
+.historia-corrida .pupila {
+  animation: olhar 10s forwards;
+}
+
+.historia-corrida .susto {
+  animation: susto 10s forwards;
+}
+
+.historia-corrida .lata-final {
+  animation: aparecer 10s ease-out forwards;
+}
+
+/* ===== HISTÓRIA 1: PERSEGUIÇÃO (10 segundos) =====
+   translate: anda (X) e sobe/desce (Y). Y negativo = mais longe
+   scale: pequeno = longe, 1 = pertinho da tela */
+@keyframes aproximar {
+  0% {
+    translate: -120px -340px;
+    scale: 0.1;
+    opacity: 0;
+  }
+
+  4% {
+    opacity: 1;
+  }
+
+  15% {
+    translate: -260px -300px;
+    scale: 0.2;
+  }
+
+  22% {
+    translate: -275px -258px;
+    scale: 0.28;
+    rotate: 0deg;
+  }
+
+  25% {
+    translate: -280px -250px;
+    scale: 0.3;
+  }
+
+  27% {
+    rotate: 12deg;
+  }
+
+  31% {
+    translate: -284px -250px;
+    scale: 0.3;
+    rotate: 12deg;
+  }
+
+  33% {
+    rotate: 0deg;
+  }
+
+  45% {
+    translate: -580px -130px;
+    scale: 0.5;
+  }
+
+  55% {
+    translate: -400px 50px;
+    scale: 0.65;
+  }
+
+  65% {
+    translate: -180px 50px;
+    scale: 0.82;
+  }
+
+  75% {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+  }
+
+  78% {
+    translate: 0 0;
+    scale: 1;
+    opacity: 0;
+  }
+
+  100% {
+    translate: 0 0;
+    scale: 1;
+    opacity: 0;
+  }
+}
+
+@keyframes perseguir {
+  0% {
+    translate: -80px -360px;
+    scale: 0.05;
+    opacity: 0;
+  }
+
+  10% {
+    translate: -100px -350px;
+    scale: 0.08;
+    opacity: 1;
+  }
+
+  20% {
+    translate: -160px -320px;
+    scale: 0.15;
+  }
+
+  28% {
+    translate: -180px -280px;
+    scale: 0.24;
+  }
+
+  35% {
+    translate: -240px -240px;
+    scale: 0.3;
+  }
+
+  48% {
+    translate: -460px -120px;
+    scale: 0.45;
+  }
+
+  58% {
+    translate: -540px 20px;
+    scale: 0.6;
+  }
+
+  68% {
+    translate: -400px 30px;
+    scale: 0.78;
+  }
+
+  74% {
+    translate: -90px 10px;
+    scale: 0.95;
+    opacity: 1;
+  }
+
+  78% {
+    translate: -30px -100px;
+    scale: 0.3;
+    opacity: 0;
+  }
+
+  100% {
+    translate: -30px -100px;
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+
+/* para onde as pupilas olham (left pequeno = esquerda) */
+@keyframes olhar {
+
+  0%,
+  22% {
+    left: 5%;
+  }
+
+  25%,
+  31% {
+    left: 50%;
+  }
+
+  /* olha para trás! */
+  34%,
+  45% {
+    left: 5%;
+  }
+
+  48%,
+  74% {
+    left: 50%;
+  }
+
+  78%,
+  100% {
+    left: 27%;
+  }
+}
+
+/* olhos arregalados no susto */
+@keyframes espanto {
+
+  0%,
+  24% {
+    transform: scale(1);
+  }
+
+  26%,
+  31% {
+    transform: scale(1.35);
+  }
+
+  34%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes susto {
+
+  0%,
+  24% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  26% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+
+  28%,
+  31% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  33%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+/* a lata pronta aparece com um "pulo" */
+@keyframes aparecer {
+
+  0%,
+  76% {
+    opacity: 0;
+    transform: rotate(8deg) scale(1);
+  }
+
+  80% {
+    opacity: 1;
+    transform: rotate(8deg) scale(1.12);
+  }
+
+  85% {
+    opacity: 1;
+    transform: rotate(8deg) scale(1);
+  }
+
+  96% {
+    opacity: 1;
+    transform: rotate(8deg) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(8deg) scale(1);
+  }
+}
+
+/* ===== HISTÓRIA 2 ligada à classe .historia-fusao =====*/
+.historia-fusao .lata {
+  animation: pular 0.4s ease-in-out infinite, entrarLata 20s linear forwards, amplitudeB 20s linear forwards, auraB 20s linear forwards;
+}
+
+.historia-fusao .banana-corredora {
+  animation: chacoalhar 0.4s ease-in-out infinite alternate, entrarBanana 20s linear forwards, amplitudeB 20s linear forwards, auraB 20s linear forwards;
+}
+
+.historia-fusao .lata .pupila {
+  left: 5%;
+}
+
+/* olha para a banana */
+.historia-fusao .banana-corredora .pupila {
+  left: 50%;
+}
+
+/* olha para a lata */
+.historia-fusao .olho {
+  animation: olhoFirme 20s forwards;
+}
+
+.historia-fusao .lata-final {
+  animation: aparecerB 20s ease-out forwards;
+}
+
+.historia-fusao .balao-1 {
+  animation: balao1 20s forwards;
+}
+
+.historia-fusao .balao-2 {
+  animation: balao2 20s forwards;
+}
+
+.historia-fusao .balao-3 {
+  animation: balao3 20s forwards;
+}
+
+.historia-fusao .balao-4 {
+  animation: balao4 20s forwards;
+}
+
+/* poses da dança: cada braço e perna tem a sua (o balanço continua por baixo) */
+.historia-fusao .lata .braco-esq {
+  animation: balancar 0.4s ease-in-out infinite alternate-reverse, bLataBracoEsq 20s forwards;
+}
+
+.historia-fusao .lata .braco-dir {
+  animation: balancar 0.4s ease-in-out infinite alternate, bLataBracoDir 20s forwards;
+}
+
+.historia-fusao .lata .perna-esq {
+  animation: balancar 0.4s ease-in-out infinite alternate, bLataPernaEsq 20s forwards;
+}
+
+.historia-fusao .lata .perna-dir {
+  animation: balancar 0.4s ease-in-out infinite alternate-reverse, bLataPernaDir 20s forwards;
+}
+
+.historia-fusao .banana-corredora .braco-esq {
+  animation: balancar 0.4s ease-in-out infinite alternate-reverse, bBananaBracoEsq 20s forwards;
+}
+
+.historia-fusao .banana-corredora .braco-dir {
+  animation: balancar 0.4s ease-in-out infinite alternate, bBananaBracoDir 20s forwards;
+}
+
+.historia-fusao .banana-corredora .perna-esq {
+  animation: balancar 0.4s ease-in-out infinite alternate, bBananaPernaEsq 20s forwards;
+}
+
+.historia-fusao .banana-corredora .perna-dir {
+  animation: balancar 0.4s ease-in-out infinite alternate-reverse, bBananaPernaDir 20s forwards;
+}
+
+/* falas e efeitos da explosão */
+.historia-fusao .fala-fu {
+  animation: falaFu 20s forwards;
+}
+
+.historia-fusao .fala-sao {
+  animation: falaSao 20s forwards;
+}
+
+.historia-fusao .fala-ha {
+  animation: falaHa 20s forwards;
+}
+
+.historia-fusao .clarao {
+  animation: clarao 20s ease-out forwards;
+}
+
+.historia-fusao .raios {
+  animation: raios 20s linear forwards;
+}
+
+.historia-fusao .faiscas {
+  animation: faiscas 20s ease-out forwards;
+}
+
+.historia-fusao .flash-tela {
+  animation: flashTela 20s forwards;
+}
+
+/* a seção inteira treme na explosão (:has = "a seção que TEM a história da fusão dentro") */
+.novosabor:has(.historia-fusao) {
+  animation: tremer 20s linear forwards;
+}
+
+
+/* lata: entra pela direita, conversa, se afasta, dá 3 passinhos e se inclina no HÁ */
+@keyframes entrarLata {
+  0% {
+    translate: 360px 0;
+    scale: 0.8;
+    opacity: 0;
+    rotate: 0deg;
+  }
+
+  3% {
+    opacity: 1;
+  }
+
+  12% {
+    translate: 110px 0;
+  }
+
+  49.5% {
+    translate: 110px 0;
+  }
+
+  52.5%,
+  53% {
+    translate: 150px 0;
+  }
+
+  54.5% {
+    translate: 135px 0;
+  }
+
+  57% {
+    translate: 120px 0;
+  }
+
+  59.5% {
+    translate: 105px 0;
+  }
+
+  62% {
+    translate: 100px 0;
+    rotate: 0deg;
+  }
+
+  64.5%,
+  68% {
+    translate: 95px 0;
+    rotate: 6deg;
+  }
+
+  69.5% {
+    translate: 70px 0;
+    rotate: -16deg;
+  }
+
+  73% {
+    translate: 70px 0;
+    rotate: -16deg;
+    scale: 0.8;
+    opacity: 1;
+  }
+
+  73.75% {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  100% {
+    translate: 70px 0;
+    rotate: -16deg;
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+
+/* banana: espelho da lata */
+@keyframes entrarBanana {
+  0% {
+    translate: -480px 0;
+    scale: 1;
+    opacity: 0;
+    rotate: 0deg;
+  }
+
+  3% {
+    opacity: 1;
+  }
+
+  12% {
+    translate: -150px 0;
+  }
+
+  49.5% {
+    translate: -150px 0;
+  }
+
+  52.5%,
+  53% {
+    translate: -190px 0;
+  }
+
+  54.5% {
+    translate: -175px 0;
+  }
+
+  57% {
+    translate: -160px 0;
+  }
+
+  59.5% {
+    translate: -145px 0;
+  }
+
+  62% {
+    translate: -140px 0;
+    rotate: 0deg;
+  }
+
+  64.5%,
+  68% {
+    translate: -135px 0;
+    rotate: -6deg;
+  }
+
+  69.5% {
+    translate: -110px 0;
+    rotate: 16deg;
+  }
+
+  73% {
+    translate: -110px 0;
+    rotate: 16deg;
+    scale: 1;
+    opacity: 1;
+  }
+
+  73.75% {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  100% {
+    translate: -110px 0;
+    rotate: 16deg;
+    scale: 0.5;
+    opacity: 0;
+  }
+}
+
+/* o balanço some quando elas param para conversar */
+@keyframes amplitudeB {
+
+  0%,
+  11% {
+    --balanco: 30deg;
+  }
+
+  13%,
+  100% {
+    --balanco: 0deg;
+  }
+}
+
+/* aura de energia que cresce durante a dança */
+@keyframes auraB {
+
+  0%,
+  50% {
+    filter: drop-shadow(0 0 0 rgba(255, 214, 10, 0));
+  }
+
+  53% {
+    filter: drop-shadow(0 0 12px rgba(255, 214, 10, 0.9));
+  }
+
+  62% {
+    filter: drop-shadow(0 0 22px rgba(255, 214, 10, 1));
+  }
+
+  69.5% {
+    filter: drop-shadow(0 0 30px #fff8c0);
+  }
+
+  73%,
+  100% {
+    filter: drop-shadow(0 0 45px #fff);
+  }
+}
+
+/* olhar determinado: o olho "aperta" na concentração */
+@keyframes olhoFirme {
+
+  0%,
+  50% {
+    scale: 1 1;
+  }
+
+  52%,
+  73% {
+    scale: 1 0.55;
+  }
+
+  74%,
+  100% {
+    scale: 1 1;
+  }
+}
+
+/* poses: positivo gira para a esquerda, negativo para a direita; ±180deg = braço para cima */
+
+/* FU: para fora | SÃO: por cima da cabeça | HÁ: aponta para a banana */
+@keyframes bLataBracoEsq {
+
+  0%,
+  50% {
+    rotate: 0deg;
+  }
+
+  53%,
+  61.5% {
+    rotate: -110deg;
+  }
+
+  66.5%,
+  68% {
+    rotate: -250deg;
+  }
+
+  69.5%,
+  100% {
+    rotate: -275deg;
+  }
+}
+
+/* acena no "E aí, banana!" e no HÁ fica para cima */
+@keyframes bLataBracoDir {
+
+  0%,
+  14.5% {
+    rotate: 0deg;
+  }
+
+  15.6% {
+    rotate: -150deg;
+  }
+
+  17.2% {
+    rotate: -115deg;
+  }
+
+  18.8% {
+    rotate: -150deg;
+  }
+
+  20.4% {
+    rotate: -115deg;
+  }
+
+  22% {
+    rotate: -150deg;
+  }
+
+  23.6%,
+  50% {
+    rotate: 0deg;
+  }
+
+  53%,
+  61.5% {
+    rotate: -110deg;
+  }
+
+  66.5%,
+  68% {
+    rotate: -250deg;
+  }
+
+  69.5%,
+  100% {
+    rotate: -180deg;
+  }
+}
+
+/* FU: perna de fora levantada */
+@keyframes bLataPernaDir {
+
+  0%,
+  50% {
+    rotate: 0deg;
+  }
+
+  53%,
+  61.5% {
+    rotate: -45deg;
+  }
+
+  63%,
+  100% {
+    rotate: 0deg;
+  }
+}
+
+/* SÃO e HÁ: perna de dentro esticada para a banana */
+@keyframes bLataPernaEsq {
+
+  0%,
+  62.5% {
+    rotate: 0deg;
+  }
+
+  64.5%,
+  68% {
+    rotate: 55deg;
+  }
+
+  69.5%,
+  100% {
+    rotate: 70deg;
+  }
+}
+
+/* gesticula, levanta no "FUSÃO!", e dança espelhada */
+@keyframes bBananaBracoEsq {
+
+  0%,
+  25% {
+    rotate: 0deg;
+  }
+
+  26.4%,
+  32% {
+    rotate: 120deg;
+  }
+
+  33.6%,
+  44% {
+    rotate: 0deg;
+  }
+
+  44.8%,
+  48% {
+    rotate: 180deg;
+  }
+
+  49.5% {
+    rotate: 0deg;
+  }
+
+  53%,
+  61.5% {
+    rotate: 110deg;
+  }
+
+  66.5%,
+  68% {
+    rotate: 250deg;
+  }
+
+  69.5%,
+  100% {
+    rotate: 180deg;
+  }
+}
+
+/* HÁ: aponta para a lata */
+@keyframes bBananaBracoDir {
+
+  0%,
+  44% {
+    rotate: 0deg;
+  }
+
+  44.8%,
+  48% {
+    rotate: 180deg;
+  }
+
+  49.5% {
+    rotate: 0deg;
+  }
+
+  53%,
+  61.5% {
+    rotate: 110deg;
+  }
+
+  66.5%,
+  68% {
+    rotate: 250deg;
+  }
+
+  69.5%,
+  100% {
+    rotate: 275deg;
+  }
+}
+
+@keyframes bBananaPernaEsq {
+
+  0%,
+  50% {
+    rotate: 0deg;
+  }
+
+  53%,
+  61.5% {
+    rotate: 45deg;
+  }
+
+  63%,
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes bBananaPernaDir {
+
+  0%,
+  62.5% {
+    rotate: 0deg;
+  }
+
+  64.5%,
+  68% {
+    rotate: -55deg;
+  }
+
+  69.5%,
+  100% {
+    rotate: -70deg;
+  }
+}
+
+/* cada balão aparece com um "pulinho", fica um tempo e some */
+
+@keyframes balao1 {
+
+  0%,
+  15% {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  15.8% {
+    opacity: 1;
+    scale: 1.08;
+  }
+
+  16.4%,
+  22.4% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  23.2%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes balao2 {
+
+  0%,
+  24.5% {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  25.3% {
+    opacity: 1;
+    scale: 1.08;
+  }
+
+  25.9%,
+  32.95% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  33.75%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes balao3 {
+
+  0%,
+  35% {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  35.8% {
+    opacity: 1;
+    scale: 1.08;
+  }
+
+  36.4%,
+  42.4% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  43.2%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes balao4 {
+
+  0%,
+  44% {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  44.8% {
+    opacity: 1;
+    scale: 1.25;
+  }
+
+  45.4%,
+  48% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  48.8%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* FUUU... vai crescendo devagar */
+@keyframes falaFu {
+
+  0%,
+  52.5% {
+    opacity: 0;
+    scale: 0.3;
+  }
+
+  53.5% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  61% {
+    opacity: 1;
+    scale: 1.2;
+  }
+
+  62.25%,
+  100% {
+    opacity: 0;
+    scale: 1.2;
+  }
+}
+
+@keyframes falaSao {
+
+  0%,
+  62.25% {
+    opacity: 0;
+    scale: 0.3;
+  }
+
+  63% {
+    opacity: 1;
+    scale: 1.1;
+  }
+
+  68% {
+    opacity: 1;
+    scale: 1.25;
+  }
+
+  69%,
+  100% {
+    opacity: 0;
+    scale: 1.25;
+  }
+}
+
+/* HÁ!! aparece com força e treme */
+@keyframes falaHa {
+
+  0%,
+  69% {
+    opacity: 0;
+    scale: 0.3;
+    translate: 0 0;
+  }
+
+  69.75% {
+    opacity: 1;
+    scale: 1.5;
+  }
+
+  70.5% {
+    scale: 1;
+    translate: 6px -4px;
+  }
+
+  71% {
+    translate: -6px 4px;
+  }
+
+  71.5% {
+    translate: 5px 5px;
+  }
+
+  72% {
+    translate: -5px -5px;
+  }
+
+  72.5% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  74.5%,
+  100% {
+    opacity: 0;
+    scale: 1.4;
+  }
+}
+
+/* clarão: bola de luz que explode */
+@keyframes clarao {
+
+  0%,
+  72.5% {
+    opacity: 0;
+    scale: 0;
+  }
+
+  74% {
+    opacity: 1;
+    scale: 5;
+  }
+
+  80% {
+    opacity: 0;
+    scale: 10;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+/* raios de luz girando */
+@keyframes raios {
+
+  0%,
+  72.5% {
+    opacity: 0;
+    scale: 0;
+    rotate: 0deg;
+  }
+
+  74% {
+    opacity: 1;
+    scale: 1.2;
+  }
+
+  82.5% {
+    opacity: 0.9;
+    scale: 1.6;
+    rotate: 90deg;
+  }
+
+  87.5% {
+    opacity: 0;
+    scale: 2;
+    rotate: 140deg;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 2;
+    rotate: 140deg;
+  }
+}
+
+/* faíscas se espalhando */
+@keyframes faiscas {
+
+  0%,
+  73% {
+    opacity: 0;
+    scale: 0.2;
+  }
+
+  75% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  82.5% {
+    opacity: 0;
+    scale: 2.2;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+
+/* a tela fica branca */
+@keyframes flashTela {
+
+  0%,
+  72.75% {
+    opacity: 0;
+  }
+
+  73.25% {
+    opacity: 1;
+  }
+
+  76.5% {
+    opacity: 0.9;
+  }
+
+  81%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* a seção treme */
+@keyframes tremer {
+
+  0%,
+  72.75% {
+    translate: 0 0;
+  }
+
+  73% {
+    translate: 8px -6px;
+  }
+
+  73.5% {
+    translate: -9px 5px;
+  }
+
+  74% {
+    translate: 7px 7px;
+  }
+
+  74.5% {
+    translate: -6px -8px;
+  }
+
+  75% {
+    translate: 5px 4px;
+  }
+
+  75.5% {
+    translate: -4px -3px;
+  }
+
+  76% {
+    translate: 2px 2px;
+  }
+
+  76.75%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+/* a lata nasce da luz, brilhando */
+@keyframes aparecerB {
+
+  0%,
+  79% {
+    opacity: 0;
+    transform: rotate(8deg) scale(0.4);
+    filter: drop-shadow(0 0 0 rgba(255, 214, 10, 0));
+  }
+
+  82% {
+    opacity: 1;
+    transform: rotate(8deg) scale(1.2);
+    filter: drop-shadow(0 0 40px #fff8c0);
+  }
+
+  84.5% {
+    transform: rotate(8deg) scale(0.95);
+  }
+
+  86.5% {
+    transform: rotate(8deg) scale(1);
+    filter: drop-shadow(0 0 25px rgba(255, 214, 10, 0.8));
+  }
+
+  97.5% {
+    opacity: 1;
+    transform: rotate(8deg) scale(1);
+    filter: drop-shadow(0 0 15px rgba(255, 214, 10, 0.6));
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(8deg) scale(1);
+    filter: drop-shadow(0 0 0 rgba(255, 214, 10, 0));
+  }
+}
